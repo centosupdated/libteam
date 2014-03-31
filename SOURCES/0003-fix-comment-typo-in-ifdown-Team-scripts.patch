@@ -1,0 +1,40 @@
+From bc5247c19e962dbaed4e53f603c00ebb04b56e45 Mon Sep 17 00:00:00 2001
+From: Jiri Pirko <jiri@resnulli.us>
+Date: Wed, 27 Nov 2013 11:05:39 +0100
+Subject: [patch 3/3] fix comment typo in ifdown-Team scripts
+
+Signed-off-by: Jiri Pirko <jiri@resnulli.us>
+---
+ teamd/redhat/initscripts/network-scripts/ifdown-Team         | 2 +-
+ teamd/redhat/initscripts_systemd/network-scripts/ifdown-Team | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/teamd/redhat/initscripts/network-scripts/ifdown-Team b/teamd/redhat/initscripts/network-scripts/ifdown-Team
+index 9cf0ce7..18e974b 100755
+--- a/teamd/redhat/initscripts/network-scripts/ifdown-Team
++++ b/teamd/redhat/initscripts/network-scripts/ifdown-Team
+@@ -36,7 +36,7 @@ if [ "${DEVICETYPE}" = "Team" ]; then
+ 		net_log $"Team support not available: teamd not found"
+ 		exit 1
+ 	fi
+-	# Bring up all existing port devices now
++	# Bring down all existing port devices now
+ 	for device in $(LANG=C egrep -l "^[[:space:]]*TEAM_MASTER=\"?${DEVICE}\"?" /etc/sysconfig/network-scripts/ifcfg-*) ; do
+ 		is_ignored_file "$device" && continue
+ 		/sbin/ifdown ${device##*/}
+diff --git a/teamd/redhat/initscripts_systemd/network-scripts/ifdown-Team b/teamd/redhat/initscripts_systemd/network-scripts/ifdown-Team
+index 55fe434..8aa19de 100755
+--- a/teamd/redhat/initscripts_systemd/network-scripts/ifdown-Team
++++ b/teamd/redhat/initscripts_systemd/network-scripts/ifdown-Team
+@@ -36,7 +36,7 @@ if [ "${DEVICETYPE}" = "Team" ]; then
+ 		net_log $"Team support not available: teamd not found"
+ 		exit 1
+ 	fi
+-	# Bring up all existing port devices now
++	# Bring down all existing port devices now
+ 	for device in $(LANG=C egrep -l "^[[:space:]]*TEAM_MASTER=\"?${DEVICE}\"?" /etc/sysconfig/network-scripts/ifcfg-*) ; do
+ 		is_ignored_file "$device" && continue
+ 		/sbin/ifdown ${device##*/}
+-- 
+1.8.4.2
+

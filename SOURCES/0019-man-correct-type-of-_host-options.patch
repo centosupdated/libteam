@@ -1,0 +1,44 @@
+From 823a195a2715856e2cde1043de696e5f7f85fd11 Mon Sep 17 00:00:00 2001
+From: Jiri Pirko <jiri@resnulli.us>
+Date: Fri, 28 Mar 2014 14:51:43 +0100
+Subject: [patch libteam 4/4] man: correct type of "*_host" options
+
+Signed-off-by: Jiri Pirko <jiri@resnulli.us>
+---
+ man/teamd.conf.5 | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/man/teamd.conf.5 b/man/teamd.conf.5
+index f694757..408b0df 100644
+--- a/man/teamd.conf.5
++++ b/man/teamd.conf.5
+@@ -307,7 +307,7 @@ Default:
+ .BR "3"
+ .RE
+ .TP
+-.BR "link_watch.source_host "| " ports.PORTIFNAME.link_watch.source_host " (int)
++.BR "link_watch.source_host "| " ports.PORTIFNAME.link_watch.source_host " (hostname)
+ Hostname to be converted to IP address which will be filled into ARP request as source address.
+ .RS 7
+ .PP
+@@ -315,7 +315,7 @@ Default:
+ .BR "0.0.0.0"
+ .RE
+ .TP
+-.BR "link_watch.target_host "| " ports.PORTIFNAME.link_watch.target_host " (int)
++.BR "link_watch.target_host "| " ports.PORTIFNAME.link_watch.target_host " (hostname)
+ Hostname to be converted to IP address which will be filled into ARP request as destination address.
+ .TP
+ .BR "link_watch.validate_active "| " ports.PORTIFNAME.link_watch.validate_active " (bool)
+@@ -356,7 +356,7 @@ Default:
+ .BR "3"
+ .RE
+ .TP
+-.BR "link_watch.target_host "| " ports.PORTIFNAME.link_watch.target_host " (int)
++.BR "link_watch.target_host "| " ports.PORTIFNAME.link_watch.target_host " (hostname)
+ Hostname to be converted to IPv6 address which will be filled into NS packet as target address.
+ .SH EXAMPLES
+ .PP
+-- 
+1.8.5.3
+

@@ -1,6 +1,6 @@
 Name: libteam
-Version: 1.8
-Release: 1%{?dist}
+Version: 1.9
+Release: 15%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -12,6 +12,27 @@ BuildRequires: libnl3-devel
 BuildRequires: python-devel
 BuildRequires: dbus-devel
 BuildRequires: swig
+
+Patch0: 0001-man-teamdctl-Minor-improvements-to-style-and-languag.patch
+Patch1: 0002-man-teamd.conf-Minor-improvements-to-style-and-langu.patch
+Patch2: 0003-fix-comment-typo-in-ifdown-Team-scripts.patch
+Patch3: 0004-lb-enable-disable-port-according-to-linkwatch-state.patch
+Patch4: 0005-initscripts-fix-port-up-before-master-and-port-down-.patch
+Patch5: 0006-redhat-fix-boolean-types-in-example-2.patch
+Patch6: 0007-teamd-update-hwaddr-when-changing-team-s-macaddr.patch
+Patch7: 0008-teamd-fixed-couple-comments.patch
+Patch8: 0009-libteam-introduce-ream_refresh.patch
+Patch9: 0010-teamd-look-for-existing-ports-before-adding-new-ones.patch
+Patch10: 0011-teamd-do-not-remove-ports-from-team-dev-in-case-of-t.patch
+Patch11: 0012-usock-accept-multiline-message-string-parameters.patch
+Patch12: 0013-libteamdctl-add-notice-for-caller-to-do-not-modify-o.patch
+Patch13: 0014-teamdctl-add-command-for-easy-port-presention-checki.patch
+Patch14: 0015-initscripts-do-not-try-to-re-add-port-if-it-is-alrea.patch
+Patch15: 0016-teamd_link_watch-allow-to-send-ARP-probes-if-no-sour.patch
+Patch16: 0017-bond2team-do-not-guess-source_host-option.patch
+Patch17: 0018-teamd_link_watch-specify-missed_max-option-default-v.patch
+Patch18: 0019-man-correct-type-of-_host-options.patch
+Patch19: 0020-teamdctl-unmess-check_teamd_team_devname-and-fix-dou.patch
 
 %description
 This package contains a library which is a user-space
@@ -57,13 +78,28 @@ supplied by team network device library.
 This package should be installed if you want to develop Python
 programs that will manipulate team network devices.
 
-%{?filter_setup:
-%filter_provides_in %{python_sitearch}.*\.so$
-%filter_setup
-}
-
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -140,6 +176,73 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Mon Mar 31 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-15
+- teamdctl: unmess check_teamd_team_devname and fix double free there [1078099]
+
+* Fri Mar 28 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-14
+- teamd_link_watch: allow to send ARP probes if no source_host is specified [1078993]
+- bond2team: do not guess source_host option [1079059]
+- teamd_link_watch: specify "missed_max" option default value [1079059]
+- man: correct type of "*_host" options [1078993]
+
+* Thu Mar 27 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-13
+- teamdctl: add command for easy port presention checking [1081214]
+- initscripts: do not try to re-add port if it is already there [1081214]
+
+* Fri Mar 07 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-12
+- libteamdctl: add notice for caller to do not modify [1072620]
+
+* Fri Mar 07 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-11
+- usock: accept multiline message string parameters [1051517]
+
+* Wed Feb 26 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-10
+- fix port handling when "take over" option is on [1070065]
+
+* Fri Feb 21 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-9
+- spec: remove patch backup files
+
+* Fri Feb 21 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-8
+- teamd: fixed couple comments [1067851]
+- teamd: update hwaddr when changing team's macaddr [1067851]
+- redhat: fix boolean types in example 2 [1067851]
+
+* Wed Feb 12 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-7
+- initscripts: fix port up before master and port down after master [1062675]
+
+* Mon Feb 03 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-6
+- lb: enable/disable port according to linkwatch state [1057223]
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.9-5
+- Mass rebuild 2014-01-24
+
+* Thu Jan 23 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-4
+- fix multilib [983267]
+
+* Tue Jan 21 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-3
+- man teamdctl: Minor improvements to style and language [1055940]
+- man teamd.conf: Minor improvements to style and language [1055940]
+- fix comment typo in ifdown-Team scripts [1035173]
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.9-2
+- Mass rebuild 2013-12-27
+
+* Wed Nov 13 2013 Jiri Pirko <jpirko@redhat.com> - 1.9-1
+- Rebase to 1.9
+- libteamdctl: remove false lib dependencies
+- teamdctl: use new port config get function
+- libteamdctl: introduce support for port config get
+- libteamdctl: cache reply strings into list
+- teamd: introduce PortConfigDump control method
+- teamd: make teamd_get_port_by_ifname ifname argument const
+- Minor improvements to style and language.
+- do not install example binaries
+- minor man page(s) correction(s) and lintianisation
+- teamdctl: print error message if ifindex cannot be obtained
+- fix cflags path in pc files
+Resolves: rhbz#1028138
+Resolves: rhbz#1013640
+Resolves: rhbz#1029186
+
 * Tue Aug 13 2013 Jiri Pirko <jpirko@redhat.com> - 1.8-1
 - Rebase to 1.8
 
@@ -164,7 +267,7 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 * Thu Jan 10 2013 Jiri Pirko <jpirko@redhat.com> - 0.1-25.20130110gitf16805c
 - Rebase to git commit f16805c
 
-* Thu Dec 12 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-24.20121212git01fe4bd
+* Wed Dec 12 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-24.20121212git01fe4bd
 - Rebase to git commit 01fe4bd
 
 * Thu Dec 06 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-23.20121206git659a848
@@ -182,25 +285,25 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 * Thu Oct 25 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-19.20121025git7fe7c72
 - Rebase to git commit 7fe7c72
 
-* Tue Oct 19 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-18.20121019git1a91059
+* Fri Oct 19 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-18.20121019git1a91059
 - Rebase to git commit 1a91059
 
-* Tue Oct 07 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-17.20121007git6f48751
+* Sun Oct 07 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-17.20121007git6f48751
 - Rebase to git commit 6f48751
 
 * Tue Sep 25 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-16.20120925gitcc5cddc
 - Rebase to git commit cc5cddc
 
-* Tue Sep 23 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-15.20120923git8448186
+* Sun Sep 23 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-15.20120923git8448186
 - Rebase to git commit 8448186
 
 * Tue Sep 04 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-14.20120904gitbdcf72c
 - Rebase to git commit bdcf72c
 
-* Thu Aug 22 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-13.20120822gitc0d943d
+* Wed Aug 22 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-13.20120822gitc0d943d
 - Rebase to git commit c0d943d
 
-* Thu Aug 07 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-12.20120807git9fa4a96
+* Tue Aug 07 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-12.20120807git9fa4a96
 - Rebase to git commit 9fa4a96
 
 * Thu Jul 19 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.1-11.20120628gitca7b526
@@ -209,22 +312,22 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 * Thu Jun 28 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-10.20120628gitca7b526
 - Rebase to git commit ca7b526
 
-* Thu Jun 27 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-9.20120627git96569f8
+* Wed Jun 27 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-9.20120627git96569f8
 - Rebase to git commit 96569f8
 
-* Thu Jun 27 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-8.20120627gitcd6b557
+* Wed Jun 27 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-8.20120627gitcd6b557
 - Rebase to git commit cd6b557
 
-* Thu Jun 20 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-7.20120620gita88fabf
+* Wed Jun 20 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-7.20120620gita88fabf
 - Rebase to git commit a88fabf
 
-* Thu May 04 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-6.20120504git11e234a
+* Fri May 04 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-6.20120504git11e234a
 - Rebase to git commit 11e234a
 
 * Thu Apr 05 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-5.20120405gita82f8ac
 - Rebase to git commit a82f8ac
 
-* Sat Feb 21 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-4.20120221gitfe97f63
+* Tue Feb 21 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-4.20120221gitfe97f63
 - Rebase to git commit fe97f63
 
 * Mon Jan 30 2012 Jiri Pirko <jpirko@redhat.com> - 0.1-3.20120130gitb5cf2a8
