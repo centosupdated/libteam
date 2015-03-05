@@ -1,6 +1,6 @@
 Name: libteam
-Version: 1.9
-Release: 15%{?dist}
+Version: 1.15
+Release: 1%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -12,27 +12,7 @@ BuildRequires: libnl3-devel
 BuildRequires: python-devel
 BuildRequires: dbus-devel
 BuildRequires: swig
-
-Patch0: 0001-man-teamdctl-Minor-improvements-to-style-and-languag.patch
-Patch1: 0002-man-teamd.conf-Minor-improvements-to-style-and-langu.patch
-Patch2: 0003-fix-comment-typo-in-ifdown-Team-scripts.patch
-Patch3: 0004-lb-enable-disable-port-according-to-linkwatch-state.patch
-Patch4: 0005-initscripts-fix-port-up-before-master-and-port-down-.patch
-Patch5: 0006-redhat-fix-boolean-types-in-example-2.patch
-Patch6: 0007-teamd-update-hwaddr-when-changing-team-s-macaddr.patch
-Patch7: 0008-teamd-fixed-couple-comments.patch
-Patch8: 0009-libteam-introduce-ream_refresh.patch
-Patch9: 0010-teamd-look-for-existing-ports-before-adding-new-ones.patch
-Patch10: 0011-teamd-do-not-remove-ports-from-team-dev-in-case-of-t.patch
-Patch11: 0012-usock-accept-multiline-message-string-parameters.patch
-Patch12: 0013-libteamdctl-add-notice-for-caller-to-do-not-modify-o.patch
-Patch13: 0014-teamdctl-add-command-for-easy-port-presention-checki.patch
-Patch14: 0015-initscripts-do-not-try-to-re-add-port-if-it-is-alrea.patch
-Patch15: 0016-teamd_link_watch-allow-to-send-ARP-probes-if-no-sour.patch
-Patch16: 0017-bond2team-do-not-guess-source_host-option.patch
-Patch17: 0018-teamd_link_watch-specify-missed_max-option-default-v.patch
-Patch18: 0019-man-correct-type-of-_host-options.patch
-Patch19: 0020-teamdctl-unmess-check_teamd_team_devname-and-fix-dou.patch
+BuildRequires: doxygen
 
 %description
 This package contains a library which is a user-space
@@ -42,6 +22,11 @@ to control team network devices.
 %package devel
 Group: Development/Libraries
 Summary: Libraries and header files for libteam development
+Requires: libteam = %{version}-%{release}
+
+%package doc
+Group: Documentation
+Summary: API documentation for libteam and libteamd
 Requires: libteam = %{version}-%{release}
 
 %package -n teamd
@@ -63,6 +48,9 @@ Requires: libteam = %{version}-%{release}
 The libteam-devel package contains the header files and libraries
 necessary for developing programs using libteam.
 
+%description doc
+This package contains libteam and libteamd API documentation
+
 %description -n teamd
 The teamd package contains team network device control daemon.
 
@@ -78,28 +66,10 @@ supplied by team network device library.
 This package should be installed if you want to develop Python
 programs that will manipulate team network devices.
 
+%define _hardened_build 1
+
 %prep
 %setup -q
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -112,6 +82,7 @@ chmod -x _tmpdoc2/examples/*.py
 %build
 %configure --disable-static
 make %{?_smp_mflags}
+make html
 cd binding/python
 python ./setup.py build
 
@@ -148,6 +119,9 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{_libdir}/libteam.so
 %{_libdir}/pkgconfig/libteam.pc
 
+%files doc
+%doc COPYING doc/api
+
 %files -n teamd
 %doc COPYING teamd/example_configs teamd/redhat/example_ifcfgs/
 %config(noreplace) %attr(644,root,root) %{_sysconfdir}/dbus-1/system.d/teamd.conf
@@ -176,6 +150,21 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Wed Dec 17 2014 Jiri Pirko <jpirko@redhat.com> - 1.15-1
+- rebase to version 1.15 [1116970 1173632]
+
+* Wed Nov 05 2014 Jiri Pirko <jpirko@redhat.com> - 1.14-1
+- rebase to version 1.14 [1116970]
+
+* Wed Nov 05 2014 Jiri Pirko <jpirko@redhat.com> - 1.13-1
+- rebase to version 1.13 [1116970 1160615]
+
+* Wed Aug 20 2014 Jiri Pirko <jpirko@redhat.com> - 1.12-1
+- rebase to version 1.12 [1116970 1125296]
+
+* Thu Jul 31 2014 Jiri Pirko <jpirko@redhat.com> - 1.11-1
+- rebase to version 1.11 [1116970 1072855 1082522 1082551 1085938 1086383 1089256 1090578 1092549]
+
 * Mon Mar 31 2014 Jiri Pirko <jpirko@redhat.com> - 1.9-15
 - teamdctl: unmess check_teamd_team_devname and fix double free there [1078099]
 
