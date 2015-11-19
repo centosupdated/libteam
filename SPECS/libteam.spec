@@ -1,11 +1,15 @@
 Name: libteam
-Version: 1.15
-Release: 1%{?dist}
+Version: 1.17
+Release: 5%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
+Patch0: libteamdctl-fix-timeval-value-for-select.patch
+Patch1: teamd-loadbalance-mode-lacks-a-.hwaddr_changed-in-te.patch
+Patch2: teamd-lacp-change-actor-system-value-on-team-mac-cha.patch
+Patch3: teamd-fix-cut-paste-issue-on-delay_up.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -70,6 +74,10 @@ programs that will manipulate team network devices.
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -150,6 +158,21 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Fri Sep 11 2015 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-5
+- Added patch fixing typo on delay_up [1242628]
+
+* Tue Sep 01 2015 Xin Long <lxin@redhat.com> - 1.17-4
+- Added patch change actor system value on team mac change in lacp [1253769]
+
+* Tue Sep 01 2015 Xin Long <lxin@redhat.com> - 1.17-3
+- Added patch fixing the lack of hwaddr_changed for loadbalance mode [1255458]
+
+* Fri Aug 28 2015 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-2
+- Added patch fixing select parameter [1257195]
+
+* Fri Apr 03 2015 Jiri Pirko <jpirko@redhat.com> - 1.17-1
+- rebase to version 1.17 [1208418 1208414 1190102 1166863 1166864 1203611 1206483]
+
 * Wed Dec 17 2014 Jiri Pirko <jpirko@redhat.com> - 1.15-1
 - rebase to version 1.15 [1116970 1173632]
 

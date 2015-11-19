@@ -1,0 +1,27 @@
+commit fc7cb7cd00d7ef51defa77537c05b77fd921ba7b
+Author: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+Date:   Thu Sep 10 14:57:41 2015 -0300
+
+    teamd: fix cut&paste issue on delay_up
+    
+    While migrating to the new config system, something happened and
+    delay_up variable got renamed to queue_id, which then persisted through
+    a code move.
+    
+    Fixes: b171e6fa41f6 ("teamd: lw: convert to use teamd config getters")
+    Signed-off-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+    Signed-off-by: Jiri Pirko <jiri@resnulli.us>
+
+diff --git a/teamd/teamd_lw_ethtool.c b/teamd/teamd_lw_ethtool.c
+index 8502109e0647..2010136a4c05 100644
+--- a/teamd/teamd_lw_ethtool.c
++++ b/teamd/teamd_lw_ethtool.c
+@@ -109,7 +109,7 @@ static int lw_ethtool_load_options(struct teamd_context *ctx,
+ 	int err;
+ 	int tmp;
+ 
+-	err = teamd_config_int_get(ctx, &tmp, "@.queue_id", cpcookie);
++	err = teamd_config_int_get(ctx, &tmp, "@.delay_up", cpcookie);
+ 	if (!err) {
+ 		if (tmp < 0) {
+ 			teamd_log_err("\"delay_up\" must not be negative number.");
