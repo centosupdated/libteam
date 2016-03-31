@@ -1,6 +1,6 @@
 Name: libteam
 Version: 1.17
-Release: 5%{?dist}
+Release: 6%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -10,6 +10,7 @@ Patch0: libteamdctl-fix-timeval-value-for-select.patch
 Patch1: teamd-loadbalance-mode-lacks-a-.hwaddr_changed-in-te.patch
 Patch2: teamd-lacp-change-actor-system-value-on-team-mac-cha.patch
 Patch3: teamd-fix-cut-paste-issue-on-delay_up.patch
+Patch4: teamd-Fix-sending-duplicate-LACP-frames-at-the-start-of-es.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -78,6 +79,7 @@ programs that will manipulate team network devices.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -158,6 +160,10 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Thu Feb 04 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-6
+- Fix sending duplicate LACP frames at the start of establishing a
+  logical channel. [1304335]
+
 * Fri Sep 11 2015 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-5
 - Added patch fixing typo on delay_up [1242628]
 
