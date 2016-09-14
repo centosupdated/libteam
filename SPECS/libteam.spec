@@ -1,6 +1,6 @@
 Name: libteam
 Version: 1.17
-Release: 6%{?dist}
+Release: 7%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -11,6 +11,7 @@ Patch1: teamd-loadbalance-mode-lacks-a-.hwaddr_changed-in-te.patch
 Patch2: teamd-lacp-change-actor-system-value-on-team-mac-cha.patch
 Patch3: teamd-fix-cut-paste-issue-on-delay_up.patch
 Patch4: teamd-Fix-sending-duplicate-LACP-frames-at-the-start-of-es.patch
+Patch5: libteam-1.25-teamd-LACP-runner-does-not-set-Agg-bit-on-first-slav.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -80,6 +81,7 @@ programs that will manipulate team network devices.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -160,6 +162,9 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Mon Jul 04 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-7
+- teamd: LACP runner does not set Agg bit on first slave. [1352560]
+
 * Thu Feb 04 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-6
 - Fix sending duplicate LACP frames at the start of establishing a
   logical channel. [1304335]
