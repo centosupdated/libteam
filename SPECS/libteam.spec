@@ -1,17 +1,15 @@
 Name: libteam
-Version: 1.17
-Release: 7%{?dist}
+Version: 1.25
+Release: 4%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
-Patch0: libteamdctl-fix-timeval-value-for-select.patch
-Patch1: teamd-loadbalance-mode-lacks-a-.hwaddr_changed-in-te.patch
-Patch2: teamd-lacp-change-actor-system-value-on-team-mac-cha.patch
-Patch3: teamd-fix-cut-paste-issue-on-delay_up.patch
-Patch4: teamd-Fix-sending-duplicate-LACP-frames-at-the-start-of-es.patch
-Patch5: libteam-1.25-teamd-LACP-runner-does-not-set-Agg-bit-on-first-slav.patch
+Patch1: libteam-1.25-teamd-LACP-runner-does-not-set-Agg-bit-on-first-slav.patch
+Patch2: libteam-1.25-misc-fix-an-out-of-bound-write-with-zero-length-hard.patch
+Patch3: libteam-1.25-teamd-change-to-Before-network-pre.target-in-systemd.patch
+Patch4: libteam-1.25-teamd-fix-the-issue-that-network-blocks-when-systemc.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -76,12 +74,10 @@ programs that will manipulate team network devices.
 
 %prep
 %setup -q
-%patch0 -p1
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
-%patch5 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -162,12 +158,23 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
-* Mon Jul 04 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-7
-- teamd: LACP runner does not set Agg bit on first slave. [1352560]
+* Wed Aug 17 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.25-4
+- Added patches to avoid hung on shutdown [1330550]
+- Added patch to fix an out-of-bound write with zero-length hardware
+  address [1286840]
 
-* Thu Feb 04 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-6
-- Fix sending duplicate LACP frames at the start of establishing a
-  logical channel. [1304335]
+* Thu Jun 23 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.25-2
+- Updated to 1.25 [1286840 1286063]
+- Added patch teamd-LACP-runner-does-not-set-Agg-bit-on-first-slav.patch [1347818]
+
+* Wed Jan 20 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.23-1
+- Updated to 1.23 [1286840 1273052]
+
+* Fri Dec 11 2015 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.22-1
+- Updated to 1.22 [1286840]
+
+* Wed Dec 02 2015 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-6
+- Added patch Fix sending duplicate LACP frames at the start [1267494]
 
 * Fri Sep 11 2015 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.17-5
 - Added patch fixing typo on delay_up [1242628]
