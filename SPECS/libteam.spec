@@ -1,6 +1,6 @@
 Name: libteam
 Version: 1.25
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -10,6 +10,8 @@ Patch1: libteam-1.25-teamd-LACP-runner-does-not-set-Agg-bit-on-first-slav.patch
 Patch2: libteam-1.25-misc-fix-an-out-of-bound-write-with-zero-length-hard.patch
 Patch3: libteam-1.25-teamd-change-to-Before-network-pre.target-in-systemd.patch
 Patch4: libteam-1.25-teamd-fix-the-issue-that-network-blocks-when-systemc.patch
+Patch5: libteam-1.25-teamd-escape-some-sensitive-characters-in-ifname-wit.patch
+Patch6: libteam-1.25-teamd-check-port-link_up-when-a-port-is-added-with-l.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -78,6 +80,8 @@ programs that will manipulate team network devices.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
+%patch6 -p1
 
 # prepare example dir for -devel
 mkdir -p _tmpdoc1/examples
@@ -158,6 +162,11 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Fri Mar 24 2017 Xin Long <lxin@redhat.com> - 1.25-5
+- Added patch to escape some sensitive characters [1383997]
+- Added patch to check port link_up when a port is added for lb runner
+  [1393430]
+
 * Wed Aug 17 2016 Marcelo Ricardo Leitner <mleitner@redhat.com> - 1.25-4
 - Added patches to avoid hung on shutdown [1330550]
 - Added patch to fix an out-of-bound write with zero-length hardware
