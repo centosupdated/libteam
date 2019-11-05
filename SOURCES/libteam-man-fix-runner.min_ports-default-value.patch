@@ -1,0 +1,30 @@
+From f36c191da3d65a4744582b2eb09fa297dd85f9ae Mon Sep 17 00:00:00 2001
+From: Hangbin Liu <liuhangbin@gmail.com>
+Date: Fri, 22 Feb 2019 16:27:46 +0800
+Subject: [PATCH 5/6] man: fix runner.min_ports default value
+
+It should be 1 instead of 0.
+
+Reported-by: LiLiang <liali@redhat.com>
+Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
+Signed-off-by: Jiri Pirko <jiri@mellanox.com>
+---
+ man/teamd.conf.5 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/man/teamd.conf.5 b/man/teamd.conf.5
+index 9bdf46a..5b0f3e9 100644
+--- a/man/teamd.conf.5
++++ b/man/teamd.conf.5
+@@ -240,7 +240,7 @@ Specifies the minimum number of ports that must be active before asserting carri
+ .RS 7
+ .PP
+ Default:
+-.BR "0"
++.BR "1"
+ .RE
+ .TP
+ .BR "runner.agg_select_policy " (string)
+-- 
+2.18.1
+

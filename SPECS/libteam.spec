@@ -1,21 +1,22 @@
 Name: libteam
-Version: 1.27
-Release: 10%{?dist}
+Version: 1.28
+Release: 4%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
-Patch1: libteam-teamd-do-not-process-lacpdu-before-the-port-ifinfo-i.patch
-Patch2: libteam-teamd-add-port_hwaddr_changed-for-ab-runner.patch
-Patch3: libteam-teamd-add-port_hwaddr_changed-for-lb-runner.patch
-Patch4: libteam-teamd-add-port_hwaddr_changed-for-lacp-runner.patch
-Patch5: libteam-man-fix-runner.sys_prio-default.patch
-Patch6: libteam-configure.ac-Empty-LDFLAGS-before-checking-for-libnl.patch
-Patch7: libteam-libteam-don-t-crash-when-trying-to-print-unregistere.patch
-Patch8: libteam-binding-python-use-SWIG_FromCharPtrAndSize-for-Pytho.patch
-Patch9: libteam-utils-check-to_stdout-return-correctly-in-bond2team.patch
-Patch10: libteam-teamd-add-port_master_ifindex_changed-for-teamd_even.patch
+Patch1: libteam-teamnl-update-help-message.patch
+Patch2: libteam-teamd-config-update-local-prio-to-kernel.patch
+Patch3: libteam-teamd-lw-arp_ping-only-check-arp-reply-message.patch
+Patch4: libteam-teamd-lw-nsna_ping-only-send-ns-on-enabled-port.patch
+Patch5: libteam-man-fix-runner.min_ports-default-value.patch
+Patch6: libteam-teamd-lacp-update-port-state-according-to-partner-s-.patch
+Patch7: libteam-teamd-remove-port-if-adding-fails.patch
+Patch8: libteam-teamd-tdport-has-to-exist-if-item-per_port-is-set-in.patch
+Patch9: libteam-teamd-use-enabled-option_changed-to-sync-enabled-to-.patch
+Patch10: libteam-teamd-return-0-if-tdport-doesn-t-exist-in-teamd_conf.patch
+Patch11: libteam-teamd-improve-the-error-output-for-non-integer-port-.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -174,6 +175,32 @@ cd binding/python
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Mon Jul 15 2019 Xin Long <lxin@redhat.com> - 1.28-4
+- gating: run VM with more RAM [1722449]
+* Wed Jul 03 2019 Xin Long <lxin@redhat.com> - 1.28-3
+- teamd: return 0 if tdport doesn't exist in teamd_config_port_set [1722449]
+- teamd: improve the error output for non-integer port prio
+* Mon Apr 29 2019 Xin Long <lxin@redhat.com> - 1.28-2
+- teamd: use enabled option_changed to sync enabled to link_up for lb runner [1668132]
+- teamd: tdport has to exist if item->per_port is set in __find_by_item_path [1687336]
+- teamd: remove port if adding fails [1668744]
+* Wed Apr 17 2019 Xin Long <lxin@redhat.com> - 1.28-1
+- teamd: lacp: update port state according to partner's sync bit
+- man: fix runner.min_ports default value [1679853]
+- teamd: lw: nsna_ping: only send ns on enabled port [1671195]
+- teamd: lw: arp_ping: only check arp reply message [1663093]
+- teamd: config: update local prio to kernel [1657113]
+- teamnl: update help message
+- 1.28 release
+- teamd: lacp: send LACPDU when port state transitions from DEFAULT to CURRENT
+- man teamd.conf: Document ARP Ping link_watch.vlanid option
+- man teamd.conf: fix indentation of link_watch.send_always
+- libteam/options: fix s32/u32 data storage on big endian
+- teamd: add an option to force log output to stdout, stderr or syslog
+- teamd: add port_master_ifindex_changed for teamd_event_watch_ops
+- man: add 'random' to the list of available runners
+- examples: fix duplex comparison against best port
+
 * Thu Jan 10 2019 Xin Long <lxin@redhat.com> - 1.27-10
 - add new package network-scripts-team [1659846]
 
