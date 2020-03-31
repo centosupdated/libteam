@@ -1,26 +1,12 @@
 Name: libteam
-Version: 1.27
-Release: 9%{?dist}
+Version: 1.29
+Release: 1%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
-Patch1: libteam-teamd-do-not-process-lacpdu-before-the-port-ifinfo-i.patch
-Patch2: libteam-teamd-add-port_hwaddr_changed-for-ab-runner.patch
-Patch3: libteam-teamd-add-port_hwaddr_changed-for-lb-runner.patch
-Patch4: libteam-teamd-add-port_hwaddr_changed-for-lacp-runner.patch
-Patch5: libteam-man-fix-runner.sys_prio-default.patch
-Patch6: libteam-configure.ac-Empty-LDFLAGS-before-checking-for-libnl.patch
-Patch7: libteam-libteam-don-t-crash-when-trying-to-print-unregistere.patch
-Patch8: libteam-teamd-add-port_master_ifindex_changed-for-teamd_even.patch
-Patch9: libteam-teamd-add-an-option-to-force-log-output-to-stdout-st.patch
-Patch10:libteam-libteam-options-fix-s32-u32-data-storage-on-big-endi.patch
-Patch11:libteam-man-teamd.conf-fix-indentation-of-link_watch.send_al.patch
-Patch12:libteam-man-teamd.conf-Document-ARP-Ping-link_watch.vlanid-o.patch
-Patch13:libteam-teamd-lacp-send-LACPDU-when-port-state-transitions-f.patch
-Patch14:libteam-teamd-lacp-update-port-state-according-to-partner-s-.patch
-Patch15:libteam-libteam-double-NETLINK_RCVBUF-to-fix-ENOMEM-error.patch
+Patch1: libteam-man-teamd.conf-update-some-parameter-default-values.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -167,6 +153,27 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Wed Aug 28 2019 Xin Long <lxin@redhat.com> - 1.29-1
+- man teamd.conf: update some parameter default values [1732586]
+- 1.29 release
+- teamd: improve the error output for non-integer port prio
+- teamd: return 0 if tdport doesn't exist in teamd_config_port_set
+- teamd: add port_master_ifindex_changed for link_watch_port_watch_ops [1720137]
+- initscripts: fix if/fi align
+- teamd: fix a json object memleak in get_port_obj() [1704451]
+- libteam: set netlink event socket as non-blocking [1680655]
+- libteam: double NETLINK_RCVBUF to fix -ENOMEM error
+- teamd: add a default value 1000 for link_watch.interval
+- teamd: use enabled option_changed to sync enabled to link_up for lb runner [1629670]
+- teamd: tdport has to exist if item->per_port is set in __find_by_item_path
+- teamd: remove port if adding fails
+- teamd: lacp: update port state according to partner's sync bit
+- man: fix runner.min_ports default value
+- teamd: lw: nsna_ping: only send ns on enabled port [1730558]
+- teamd: lw: arp_ping: only check arp reply message
+- teamd: config: update local prio to kernel [1714440]
+- teamnl: update help message
+
 * Mon May 06 2019 Xin Long <lxin@redhat.com> - 1.27-9
 - Added patch to double NETLINK_RCVBUF to fix -ENOMEM error [1689774]
 
