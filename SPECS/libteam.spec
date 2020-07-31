@@ -1,17 +1,11 @@
 Name: libteam
-Version: 1.29
-Release: 5%{?dist}
+Version: 1.31
+Release: 1%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
-Patch1: libteam-man-teamd.conf-update-some-parameter-default-values.patch
-Patch2: libteam-libteam-wapper-teamd_log_dbg-with-teamd_log_dbgx.patch
-Patch3: libteam-teamd-update-ctx-hwaddr-after-setting-team-dev-to-ne.patch
-Patch4: libteam-teamd-fix-build-error-in-expansion-of-macro-teamd_lo.patch
-Patch5: libteam-teamd-lacp-fix-segfault-due-to-NULL-pointer-derefere.patch
-Patch6: libteam-teamd-fix-ctx-hwaddr-value-assignment.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -170,6 +164,19 @@ cd binding/python
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Thu Jul 30 2020 Xin Long <lxin@redhat.com> - 1.31-1
+- 1.31 release
+- utils/bond2team: remove TYPE in ifcfg file [1858518]
+- utils/bond2team: keep delivering config to file if stdout not supplied [1858518]
+- teamd/lacp: silence ignore none LACP frames
+- Send LACP PDU right after the Actor state has been changed
+- Skip setting the same hwaddr to a lag port if not needed
+- Make all netlink socket RCVBUF sizes configurable
+- Don't return an error when timerfd socket return 0
+- Fix ifinfo_link_with_port race condition with newlink
+- teamd: fix possible race in master ifname callback
+- 1.30 release
+- teamd: Disregard current state when considering port enablement [1851460]
 * Sat May 23 2020 Xin Long <lxin@redhat.com> - 1.29-5
 - teamd: fix ctx->hwaddr value assignment [1838952]
 * Mon May 18 2020 Xin Long <lxin@redhat.com> - 1.29-4
