@@ -1,11 +1,12 @@
 Name: libteam
 Version: 1.31
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
+Patch1: libteam-Revert-teamd-Disregard-current-state-when-considerin.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -164,6 +165,8 @@ cd binding/python
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Tue Sep 01 2020 Xin Long <lxin@redhat.com> - 1.31-2
+- Revert "teamd: Disregard current state when considering port enablement" [1874001]
 * Thu Jul 30 2020 Xin Long <lxin@redhat.com> - 1.31-1
 - 1.31 release
 - utils/bond2team: remove TYPE in ifcfg file [1858518]
