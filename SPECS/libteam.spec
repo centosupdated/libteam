@@ -1,12 +1,14 @@
 Name: libteam
 Version: 1.29
-Release: 1%{?dist}
+Release: 1%{?dist}.2
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
 Patch1: libteam-man-teamd.conf-update-some-parameter-default-values.patch
+Patch2: libteam-utils-bond2team-keep-delivering-config-to-file-if-st.patch
+Patch3: libteam-utils-bond2team-remove-TYPE-in-ifcfg-file.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -165,6 +167,11 @@ cd binding/python
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Wed Aug 05 2020 Xin Long <lxin@redhat.com> - 1.29-1.el8_2.2
+- gating: fix the invalid ovs rpm link with latest version [1865899]
+* Wed Aug 05 2020 Xin Long <lxin@redhat.com> - 1.29-1.el8_2.1
+- utils/bond2team: keep delivering config to file if stdout not supplied [1865899]
+- utils/bond2team: remove TYPE in ifcfg file [1865899]
 * Mon Oct 14 2019 Xin Long <lxin@redhat.com> - 1.29-1
 - man teamd.conf: update some parameter default values [1732587]
 - 1.29 release
