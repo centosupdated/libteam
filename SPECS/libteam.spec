@@ -1,12 +1,17 @@
 Name: libteam
 Version: 1.29
-Release: 1%{?dist}
+Release: 3%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
 Patch1: libteam-man-teamd.conf-update-some-parameter-default-values.patch
+Patch2: libteam-libteam-wapper-teamd_log_dbg-with-teamd_log_dbgx.patch
+Patch3: libteam-teamd-update-ctx-hwaddr-after-setting-team-dev-to-ne.patch
+Patch4: libteam-teamd-fix-build-error-in-expansion-of-macro-teamd_lo.patch
+Patch5: libteam-teamd-lacp-fix-segfault-due-to-NULL-pointer-derefere.patch
+Patch6: libteam-teamd-fix-ctx-hwaddr-value-assignment.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -153,6 +158,13 @@ python ./setup.py install --root $RPM_BUILD_ROOT -O1
 %{python_sitearch}/*
 
 %changelog
+* Sat May 23 2020 Xin Long <lxin@redhat.com> - 1.29-3
+- teamd: fix ctx->hwaddr value assignment [1838954]
+* Tue Apr 28 2020 Xin Long <lxin@redhat.com> - 1.29-2
+- teamd/lacp: fix segfault due to NULL pointer dereference [1758072]
+- teamd: fix build error in expansion of macro teamd_log_dbgx [1758072]
+- teamd: update ctx->hwaddr after setting team dev to new hwaddr [1772799]
+- libteam: wapper teamd_log_dbg with teamd_log_dbgx [1758072]
 * Wed Aug 28 2019 Xin Long <lxin@redhat.com> - 1.29-1
 - man teamd.conf: update some parameter default values [1732586]
 - 1.29 release
