@@ -1,6 +1,6 @@
 Name: libteam
 Version: 1.31
-Release: 10%{?dist}
+Release: 11%{?dist}
 Summary: Library for controlling team network device
 License: LGPLv2+
 URL: http://www.libteam.org
@@ -10,6 +10,7 @@ Patch1: 0001-team-add-a-tool-for-team-to-bonding-config-migration.patch
 Patch2: 0002-team2bond-fix-min_ports-format-and-add-lacp_key.patch
 Patch3: 0003-utils-team2bond-add-cautions-for-the-script.patch
 Patch4: 0004-man-add-team2bond-man-doc.patch
+Patch5: 0005-Revert-teamd-Disregard-current-state-when-considerin.patch
 
 BuildRequires: gcc
 BuildRequires: jansson-devel
@@ -142,6 +143,9 @@ install -p -m 755 utils/team2bond $RPM_BUILD_ROOT%{_bindir}/team2bond
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Mon Nov 15 2021 Xin Long <lxin@redhat.com> - 1.31-11
+- Revert "teamd: Disregard current state when considering port enablement" [1894546]
+
 * Mon Aug 16 2021 Hangbin Liu <haliu@redhat.com> - 1.31-10
 - Remove an extra line in spec file
 
