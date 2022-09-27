@@ -1,6 +1,6 @@
 Name: libteam
 Version: 1.31
-Release: 11%{?dist}
+Release: 14%{?dist}
 Summary: Library for controlling team network device
 License: LGPLv2+
 URL: http://www.libteam.org
@@ -11,6 +11,8 @@ Patch2: 0002-team2bond-fix-min_ports-format-and-add-lacp_key.patch
 Patch3: 0003-utils-team2bond-add-cautions-for-the-script.patch
 Patch4: 0004-man-add-team2bond-man-doc.patch
 Patch5: 0005-Revert-teamd-Disregard-current-state-when-considerin.patch
+Patch6: 0006-utils-team2bond-do-not-add-miimon-if-already-exist.patch
+Patch7: 0007-utils-team2bond-do-not-add-updelay-downdelay-if-alre.patch
 
 BuildRequires: gcc
 BuildRequires: jansson-devel
@@ -143,6 +145,15 @@ install -p -m 755 utils/team2bond $RPM_BUILD_ROOT%{_bindir}/team2bond
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Mon Jun 13 2022 Long Xin <lxin@redhat.com> - 1.31-14
+- Rebuilt with a new version to pass the fixed gating test (rhbz#2060445)
+
+* Mon May 16 2022 Hangbin Liu <haliu@redhat.com> - 1.31-13
+- utils/team2bond: do not add updelay/downdelay if already exist (rhbz#2060445)
+
+* Mon Mar 7 2022 Hangbin Liu <haliu@redhat.com> - 1.31-12
+- utils/team2bond: do not add miimon if already exist (rhbz#2060445)
+
 * Mon Nov 15 2021 Xin Long <lxin@redhat.com> - 1.31-11
 - Revert "teamd: Disregard current state when considering port enablement" [1894546]
 
