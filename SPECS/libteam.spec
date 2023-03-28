@@ -1,6 +1,6 @@
 Name: libteam
 Version: 1.31
-Release: 14%{?dist}
+Release: 16%{?dist}
 Summary: Library for controlling team network device
 License: LGPLv2+
 URL: http://www.libteam.org
@@ -13,6 +13,8 @@ Patch4: 0004-man-add-team2bond-man-doc.patch
 Patch5: 0005-Revert-teamd-Disregard-current-state-when-considerin.patch
 Patch6: 0006-utils-team2bond-do-not-add-miimon-if-already-exist.patch
 Patch7: 0007-utils-team2bond-do-not-add-updelay-downdelay-if-alre.patch
+Patch8: 0008-teamd-do-no-remove-the-ports-on-shutdown-with-N.patch
+Patch9: 0009-teamd-stop-iterating-callbacks-when-a-loop-restart-i.patch
 
 BuildRequires: gcc
 BuildRequires: jansson-devel
@@ -34,27 +36,27 @@ to control team network devices.
 
 %package devel
 Summary: Libraries and header files for libteam development
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: libteam = %{version}-%{release}
 
 %package doc
 Summary: API documentation for libteam and libteamd
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: libteam = %{version}-%{release}
 
 %description doc
 This package contains libteam and libteamd API documentation
 
 %package -n teamd
 Summary: Team network device control daemon
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: libteam = %{version}-%{release}
 
 %package -n teamd-devel
 Summary: Libraries and header files for teamd development
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: teamd = %{version}-%{release}
 
 %package -n network-scripts-teamd
 Summary: teamd legacy network service support
 Requires: network-scripts
-Supplements: (%{name} and network-scripts)
+Supplements: (teamd and network-scripts)
 
 %description devel
 The libteam-devel package contains the header files and libraries
@@ -145,6 +147,13 @@ install -p -m 755 utils/team2bond $RPM_BUILD_ROOT%{_bindir}/team2bond
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Tue Dec 06 2022 Long Xin <lxin@redhat.com> - 1.31-16
+- fix the Requires package name for teamd-devel
+- teamd: stop iterating callbacks when a loop restart is requested (rhbz#2148852)
+
+* Mon Dec 05 2022 Long Xin <lxin@redhat.com> - 1.31-15
+- teamd: do no remove the ports on shutdown with -N (rhbz#2148854)
+
 * Mon Jun 13 2022 Long Xin <lxin@redhat.com> - 1.31-14
 - Rebuilt with a new version to pass the fixed gating test (rhbz#2060445)
 
