@@ -1,12 +1,15 @@
 Name: libteam
 Version: 1.31
-Release: 2%{?dist}
+Release: 4%{?dist}
 Summary: Library for controlling team network device
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libteam.org
 Source: http://www.libteam.org/files/libteam-%{version}.tar.gz
 Patch1: libteam-Revert-teamd-Disregard-current-state-when-considerin.patch
+Patch2: libteamdctl-validate-the-bus-name-before-using-it.patch
+Patch3: libteam-teamd-do-no-remove-the-ports-on-shutdown-with-N.patch
+Patch4: libteam-teamd-stop-iterating-callbacks-when-a-loop-restart-i.patch
 BuildRequires: jansson-devel
 BuildRequires: libdaemon-devel
 BuildRequires: libnl3-devel
@@ -165,6 +168,11 @@ cd binding/python
 %{_sysconfdir}/sysconfig/network-scripts/ifdown-TeamPort
 
 %changelog
+* Mon Dec 05 2022 Xin Long <lxin@redhat.com> - 1.31-4
+- teamd: do no remove the ports on shutdown with -N [2148856]
+- teamd: stop iterating callbacks when a loop restart is requested [2148855]
+* Fri Sep 30 2022 Xin Long <lxin@redhat.com> - 1.31-3
+- libteamdctl: validate the bus name before using it [2065227]
 * Tue Sep 01 2020 Xin Long <lxin@redhat.com> - 1.31-2
 - Revert "teamd: Disregard current state when considering port enablement" [1874001]
 * Thu Jul 30 2020 Xin Long <lxin@redhat.com> - 1.31-1
